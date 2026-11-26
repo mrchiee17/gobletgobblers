@@ -1,0 +1,71 @@
+round 1  line1      1.000 ->   1.500   score rate vs champion 0.49  reject   (17 s)
+round 1  line1      1.000 ->   0.667   score rate vs champion 0.51  reject   (36 s)
+round 1  line2      5.000 ->   7.500   score rate vs champion 0.50  reject   (57 s)
+round 1  line2      5.000 ->   3.333   score rate vs champion 0.50  reject   (76 s)
+round 1  line3     20.000 ->  30.000   score rate vs champion 0.49  reject   (91 s)
+round 1  line3     20.000 ->  13.333   score rate vs champion 0.49  reject   (103 s)
+round 1  threat    40.000 ->  60.000   score rate vs champion 0.50  reject   (114 s)
+round 1  threat    40.000 ->  26.667   score rate vs champion 0.50  reject   (125 s)
+round 1  fork     150.000 -> 225.000   score rate vs champion 0.50  reject   (137 s)
+round 1  fork     150.000 -> 100.000   score rate vs champion 0.50  reject   (149 s)
+round 1  pin        6.000 ->   9.000   score rate vs champion 0.49  reject   (161 s)
+round 1  pin        6.000 ->   4.000   score rate vs champion 0.50  reject   (173 s)
+round 1  large      4.000 ->   6.000   score rate vs champion 0.50  reject   (186 s)
+round 1  large      4.000 ->   2.667   score rate vs champion 0.50  reject   (198 s)
+round 1  medium     1.500 ->   2.250   score rate vs champion 0.49  reject   (210 s)
+round 1  medium     1.500 ->   1.000   score rate vs champion 0.50  reject   (222 s)
+round 1  med_safe   2.000 ->   3.000   score rate vs champion 0.50  reject   (234 s)
+round 1  med_safe   2.000 ->   1.333   score rate vs champion 0.50  reject   (247 s)
+round 1  res_l      2.000 ->   3.000   score rate vs champion 0.50  reject   (260 s)
+round 1  res_l      2.000 ->   1.333   score rate vs champion 0.50  reject   (273 s)
+round 1  res_m      1.000 ->   1.500   score rate vs champion 0.50  reject   (285 s)
+round 1  res_m      1.000 ->   0.667   score rate vs champion 0.51  reject   (297 s)
+round 1  res_s      0.500 ->   0.750   score rate vs champion 0.50  reject   (309 s)
+round 1  res_s      0.500 ->   0.333   score rate vs champion 0.50  reject   (323 s)
+round 1  cell       0.500 ->   0.750   score rate vs champion 0.51  reject   (337 s)
+round 1  cell       0.500 ->   0.333   score rate vs champion 0.50  reject   (351 s)
+round 2  line1      1.000 ->   1.500   score rate vs champion 0.45  reject   (365 s)
+round 2  line1      1.000 ->   0.667   score rate vs champion 0.53  reject   (379 s)
+round 2  line2      5.000 ->   7.500   score rate vs champion 0.50  reject   (395 s)
+round 2  line2      5.000 ->   3.333   score rate vs champion 0.49  reject   (411 s)
+round 2  line3     20.000 ->  30.000   score rate vs champion 0.47  reject   (427 s)
+round 2  line3     20.000 ->  13.333   score rate vs champion 0.46  reject   (443 s)
+round 2  threat    40.000 ->  60.000   score rate vs champion 0.50  reject   (459 s)
+round 2  threat    40.000 ->  26.667   score rate vs champion 0.50  reject   (474 s)
+round 2  fork     150.000 -> 225.000   score rate vs champion 0.50  reject   (489 s)
+round 2  fork     150.000 -> 100.000   score rate vs champion 0.50  reject   (508 s)
+round 2  pin        6.000 ->   9.000   score rate vs champion 0.47  reject   (524 s)
+round 2  pin        6.000 ->   4.000   score rate vs champion 0.50  reject   (540 s)
+round 2  large      4.000 ->   6.000   score rate vs champion 0.50  reject   (555 s)
+round 2  large      4.000 ->   2.667   score rate vs champion 0.50  reject   (569 s)
+round 2  medium     1.500 ->   2.250   score rate vs champion 0.49  reject   (583 s)
+round 2  medium     1.500 ->   1.000   score rate vs champion 0.50  reject   (598 s)
+round 2  med_safe   2.000 ->   3.000   score rate vs champion 0.50  reject   (612 s)
+round 2  med_safe   2.000 ->   1.333   score rate vs champion 0.50  reject   (626 s)
+round 2  res_l      2.000 ->   3.000   score rate vs champion 0.50  reject   (640 s)
+round 2  res_l      2.000 ->   1.333   score rate vs champion 0.50  reject   (655 s)
+round 2  res_m      1.000 ->   1.500   score rate vs champion 0.50  reject   (669 s)
+round 2  res_m      1.000 ->   0.667   score rate vs champion 0.53  reject   (684 s)
+round 2  res_s      0.500 ->   0.750   score rate vs champion 0.50  reject   (698 s)
+round 2  res_s      0.500 ->   0.333   score rate vs champion 0.50  reject   (713 s)
+round 2  cell       0.500 ->   0.750   score rate vs champion 0.53  reject   (729 s)
+round 2  cell       0.500 ->   0.333   score rate vs champion 0.53  reject   (748 s)
+
+FINAL CHECK: tuned vs original weights on 50 fresh pairs: score rate 0.50
+BEST WEIGHTS (paste into DEFAULT_WEIGHTS only if the final score rate is clearly above 0.50):
+{
+    "line1": 1.0,
+    "line2": 5.0,
+    "line3": 20.0,
+    "threat": 40.0,
+    "fork": 150.0,
+    "win_next": 1000.0,
+    "pin": 6.0,
+    "large": 4.0,
+    "medium": 1.5,
+    "med_safe": 2.0,
+    "res_l": 2.0,
+    "res_m": 1.0,
+    "res_s": 0.5,
+    "cell": 0.5,
+}
