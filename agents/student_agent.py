@@ -176,26 +176,100 @@ class Evaluator:
             to_move = me #negamax convention: value for the side to move
         owners, sizes, below = board_to_flat(board)
         return self.score(owners, sizes, below, reserves.tolist(), me, to_move, ply)
-#stops here
+#stops here (end of the evaluation part)
+
+
+#Search part (Noa's alpha-beta idea, with iterative deepening so it always answers in time)
+
+WIN_SCORE = 10000                      #value of a finished game (a faster win scores a bit higher)
+
+
+class SearchTimeout(Exception):
+    #raised inside the search when the time budget is used up
+    pass
+
 
 @register_agent("student_agent")          # do not change this string
 class StudentAgent(Agent):
+    TIME_BUDGET = 1.6                  #seconds we allow ourselves per move (the hard limit is 2.0)
+
     def __init__(self):
-        """Set up your agent. This runs once per game, before the first move, and must finish
-        within INIT_TIME_LIMIT seconds."""
         super().__init__()
         self.name = "StudentAgent"
+        self.evaluator = Evaluator()   #Marchie's evaluation
+        self.fixed_depth = None        #None = iterative deepening by time. A number = search exactly that deep (used for tuning)
+        self.depth = 2                 #kept so the tuning script that sets agent.depth still works
+        self.deadline = float("inf")
 
     def step(self, board, reserves, player, opponent):
-        """Return the Move you want to play.
-
-        Takes: board, reserves - your own copies of the current position.
-               player, opponent - your player number (1 or 2) and the other one.
-        Agent.step in agents/agent.py explains each argument and the time limit.
-        """
         start = time.perf_counter()
-        # ALLOW_MOVES and WIN_LENGTH (from constants) are the rule flags of this game.
-        # helpers.get_valid_moves / check_winner already respect them; your own
-        # move generator and evaluation function must too.
-        # TODO: replace with your search. Keep (time.perf_counter() - start) < STEP_TIME_LIMIT - margin.
-        return random_move(board, reserves, player)
+        moves = get_valid_moves(board, reserves, player)
+        if not moves:
+            return None
+        self.evaluator.setup(board)
+        self.deadline = float("inf") if self.fixed_depth else start + self.TIME_BUDGET
+
+        #1) play any move that wins at once; otherwise remember each move's position and a quick
+        #   static score, so the best-looking moves are searched first (better alpha-beta pruning)
+        scored = []
+        for mv in moves:
+            b, r = copy_state(board, reserves)
+            execute_move(b, r, player, mv)
+            if check_winner(b, player) == player:
+                return mv
+            scored.append((self.evaluator.score_board(b, r, player, opponent), mv, b, r))
+        scored.sort(key=lambda x: -x[0])
+        best_move = scored[0][1]
+
+        #2) iterative deepening: depth 1, 2, 3 ... until the time is up. Keep the best move of the
+        #   last COMPLETED depth; an interrupted depth is thrown away
+        depth = 1
+        while depth <= (self.fixed_depth or 30):
+            try:
+                best_score, best_i = -float("inf"), 0
+                for i, (_, mv, b, r) in enumerate(scored):
+                    score = self.minimax(b, r, opponent, player, depth - 1, best_score, float("inf"), player)
+                    if score > best_score:
+                        best_score, best_i = score, i
+            except SearchTimeout:
+                break
+            best_move = scored[best_i][1]
+            scored.insert(0, scored.pop(best_i))        #search the best move first at the next depth
+            if best_score >= WIN_SCORE:                 #a forced win is found: no need to go deeper
+                break
+            depth += 1
+        return best_move
+
+    def minimax(self, board, reserves, current_player, opponent, depth, alpha, beta, root_player):
+        #minimax with alpha-beta pruning. Scores are always from root_player's point of view.
+        #current_player is to move; `opponent` is the player who has just moved.
+        if time.perf_counter() > self.deadline:
+            raise SearchTimeout()
+        #the player who just moved is `opponent`: check_winner applies the uncovering rule for it
+        w = check_winner(board, opponent)
+        if w != 0:
+            return WIN_SCORE + depth if w == root_player else -WIN_SCORE - depth
+        if depth == 0:
+            return self.evaluator.score_board(board, reserves, root_player, current_player)
+        moves = get_valid_moves(board, reserves, current_player)
+        if not moves:                                    #no legal move: that player loses
+            return -WIN_SCORE - depth if current_player == root_player else WIN_SCORE + depth
+        if current_player == root_player:                #maximizing player
+            best = -float("inf")
+            for move in moves:
+                nb, nr = copy_state(board, reserves)
+                execute_move(nb, nr, current_player, move)
+                best = max(best, self.minimax(nb, nr, opponent, current_player, depth - 1, alpha, beta, root_player))
+                alpha = max(alpha, best)
+                if alpha >= beta:                        #alpha-beta cutoff
+                    break
+            return best
+        best = float("inf")                              #minimizing player (the opponent)
+        for move in moves:
+            nb, nr = copy_state(board, reserves)
+            execute_move(nb, nr, current_player, move)
+            best = min(best, self.minimax(nb, nr, opponent, current_player, depth - 1, alpha, beta, root_player))
+            beta = min(beta, best)
+            if alpha >= beta:                            #alpha-beta cutoff
+                break
+        return best
