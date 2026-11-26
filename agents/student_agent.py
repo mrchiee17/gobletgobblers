@@ -12,7 +12,10 @@ import time
 import constants
 from helpers import LINES
 
-#Weights - all features works by "mine minus opponent's"
+#weights - all features works by "mine minus opponent's"
+#weights set by hand already - updated today & result of my run are already in the github named tuning_log.txt
+#hill climbing (tools/tune_weights.py, depth 2, 52 comparisons x 40 games)
+#found no change reaching a 0.60 score rate, so these values were kept
 DEFAULT_WEIGHTS = {
     "line1": 1.0,      #open line (no enemy piece on top) with 1 of my pieces
     "line2": 5.0,      #with 2 of my pieces
