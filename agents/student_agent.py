@@ -26,7 +26,6 @@ DEFAULT_WEIGHTS = {
     "pin": 6.0,        #an enemy piece must stay put/ my line appears
     "large": 4.0,      #per large piece on top (can never be covered)
     "medium": 1.5,     #per medium piece on top
-    "med_safe": 2.0,   #extra per medium on top when the opponent has no large left to cover it
     "res_l": 2.0,      #per large piece still in reserve (grows toward the endgame)
     "res_m": 1.0,      #per medium piece in reserve
     "res_s": 0.5,      #per small piece in reserve
@@ -158,8 +157,6 @@ class Evaluator:
         for p in (1, 2):
             q = 3 - p
             pts[p] += w["large"] * large[p] + w["medium"] * med[p]
-            if res[q][2] == 0 and large[q] == 0: #opponent has no large anywhere to cover my mediums
-                pts[p] += w["med_safe"] * med[p]
             #f6: reserves=future gobbling power (large ones worth more later in the game)
             pts[p] += w["res_l"] * (1.0 + phase) * res[p][2] + w["res_m"] * res[p][1] + w["res_s"] * res[p][0]
             #f2/f3: threats & forks
