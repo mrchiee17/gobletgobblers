@@ -191,7 +191,7 @@ class SearchTimeout(Exception):
 
 @register_agent("student_agent")          # do not change this string
 class StudentAgent(Agent):
-    TIME_BUDGET = 1.6                  #seconds we allow ourselves per move (the hard limit is 2.0)
+    TIME_BUDGET = STEP_TIME_LIMIT - 0.1                  #seconds we allow ourselves per move (the hard limit is 2.0)
 
     def __init__(self):
         super().__init__()
